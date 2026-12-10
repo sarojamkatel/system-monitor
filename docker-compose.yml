@@ -1,0 +1,32 @@
+
+services:
+
+  # Flask Backend
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+
+    container_name: system-monitor-backend
+
+    expose:
+      - "5000"
+
+    restart: unless-stopped
+
+
+  # React Frontend + Nginx
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+
+    container_name: system-monitor-frontend
+
+    ports:
+      - "3000:80"
+
+    depends_on:
+      - backend
+
+    restart: unless-stopped
